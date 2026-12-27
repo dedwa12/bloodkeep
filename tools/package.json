@@ -1,0 +1,12 @@
+{
+  "name": "bloodkeep-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sprites": "python3 jobs.py && node render.mjs && python3 pack.py",
+    "test:castle": "node bot.mjs 1 1",
+    "test:endless": "node ebot.mjs 1",
+    "test:input": "node live.mjs"
+  },
+  "dependencies": { "playwright": "1.63.0" }
+}

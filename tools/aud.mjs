@@ -1,0 +1,4 @@
+import {open} from './shot.mjs';const {b,p}=await open({vp:{width:320,height:200}});
+console.log(await p.evaluate(async()=>{const out=[];const lv=b=>{const d=b.getChannelData(0);let m=0,s=0,n=0;for(const v of d){m=Math.max(m,Math.abs(v));s+=v*v;if(!isFinite(v))n++;}return m.toFixed(2)+'/'+Math.sqrt(s/d.length).toFixed(3)+(n?' NAN':'');};
+ for(const n in SFX){const c=new OfflineAudioContext(2,44100*2,44100);AU.ctx=null;AU.last={};audioInit(c);try{sfx(n);}catch(e){out.push(n+' ERR '+e.message);}out.push(n+' '+lv(await c.startRendering()));}
+ for(const [m,bo]of[[0,0],[1,0],[0,1],[0,2]]){const c=new OfflineAudioContext(2,44100*14,44100);AU.ctx=null;audioInit(c);AU.playing=true;AU.mood=m;AU.boss=bo;AU.step=bo?60:0;const r=c.startRendering;musicTick(13);out.push('music '+m+bo+' '+lv(await c.startRendering()));}return out.join('\n');}));await b.close();

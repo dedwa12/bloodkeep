@@ -1,0 +1,6 @@
+node_modules/
+windows/app/
+windows/dist/
+tools/raw/
+tools/jobs.json
+tools/atlas.png

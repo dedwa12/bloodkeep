@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Bloodkeep</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:search" content="Bloodkeep is a small first-person shooter in the style of Doom with a vampire theme. The player hunts through one castle level with a stake, silver revolver, coach gun and stake thrower, finds two keys and fights Dracula in the throne room. A second mode, Endless night, sends waves of monsters with Dracula every fifth wave and keeps a high score table. Chunky pixel-art 3D, stained glass, torchlight, a synthesised metal and organ score.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700;900&family=Grenze:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--blood:#c3121f;--bone:#eadfc8;--gold:#d3a04a;--night:#0b070d;--stone:#2b2529}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--night);color:var(--bone);font:500 18px/1.4 Grenze,Georgia,serif;user-select:none;-webkit-user-select:none;touch-action:none}
+#game{position:fixed;inset:0;display:flex;flex-direction:column}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;outline:0}
+.live #view{cursor:none}
+#cross{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;background:#f3e3bd;box-shadow:0 -9px 0 -1px #f3e3bd,0 9px 0 -1px #f3e3bd,-9px 0 0 -1px #f3e3bd,9px 0 0 -1px #f3e3bd;opacity:.75;display:none}
+.live #cross{display:block}
+#log{position:absolute;left:16px;top:12px;font-weight:700;text-shadow:0 2px 0 #000,0 0 6px #000;pointer-events:none;padding-right:70px}
+#zone{position:absolute;inset:16% 16px auto;text-align:center;pointer-events:none;opacity:0;text-shadow:0 3px 0 #000,0 0 14px #000}
+#zone b{display:block;font:700 clamp(34px,6vw,60px)/1 "Grenze Gotisch",serif}#zone span{display:block;margin-top:8px;font-size:20px}
+#zone.on{animation:z 4.2s ease}@keyframes z{0%{opacity:0}12%,72%{opacity:1}100%{opacity:0}}
+#sub{position:absolute;inset:auto 16px 7%;text-align:center;font-size:clamp(18px,2.6vw,25px);font-weight:700;text-shadow:0 2px 0 #000,0 0 8px #000;pointer-events:none;text-wrap:balance}
+#bossbar{position:absolute;inset:14px 0 auto;margin:auto;width:min(620px,74%);text-align:center;pointer-events:none}
+#bossname{font:700 28px/1 "Grenze Gotisch",serif;text-shadow:0 2px 0 #000;margin-bottom:5px}
+#bossbar i{display:block;height:16px;background:#1a0a0d;border:2px solid var(--gold);outline:2px solid #000;padding:2px}#bossfill{height:100%;background:linear-gradient(#ef3340,#8c0813)}
+#map{position:absolute;inset:0;width:100%;height:100%;background:#0b070dcc}
+#pbtn{position:absolute;right:12px;top:12px;width:44px;height:44px;padding:0;display:none;background:#0b070d99;border:2px solid #eadfc866}
+#pbtn::before{content:"";position:absolute;inset:12px 14px;border:solid var(--bone);border-width:0 5px}
+.live #pbtn{display:block}
+/* status bar */
+#bar{display:none;grid-template-columns:1fr 1.15fr 1.35fr 92px 1fr auto 1.1fr;height:92px;background:linear-gradient(#4a4145,#2b2529 18%,#221c21);border-top:3px solid #6b5f62;box-shadow:inset 0 -4px 0 #120e12;position:relative}
+.live #bar{display:grid}
+#bar>div{border-right:3px solid #151014;box-shadow:inset 2px 2px 0 #5a4f53,inset -1px -2px 0 #1a1518;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 6px;line-height:1}
+#bar label{font-size:15px;color:#bcae9c;margin-top:2px}
+.num{font:900 48px/.9 "Grenze Gotisch",serif;color:#e0202c;text-shadow:0 3px 0 #38050a,0 0 1px #000;font-variant-numeric:tabular-nums lining-nums}
+.low .num{animation:l .6s steps(2) infinite}@keyframes l{50%{color:#ffd0b0}}
+#bar .face{padding:0;background:#120d12;overflow:hidden}#face{width:92px;height:92px;image-rendering:pixelated}
+#weps{display:grid!important;grid-template-columns:repeat(4,1fr);gap:5px;width:100%;padding:0 4px}#weps span{text-align:center;padding:5px 0;font:700 21px/1 "Grenze Gotisch",serif;color:#6b5d5c;background:#171216}#weps .has{color:var(--gold)}#weps .cur{background:var(--blood);color:#fff}
+#keys{gap:8px;padding:4px 12px!important}#keys i{width:18px;height:26px;background:#151014;border-radius:9px 9px 3px 3px;box-shadow:inset 0 2px 0 #000}#ksil.on{background:linear-gradient(135deg,#fff,#7f95b5)}#krub.on{background:linear-gradient(135deg,#ff7a7a,#a30512)}
+#cnt{border:0!important;align-items:stretch!important;font-size:15px;gap:3px;padding:4px 14px!important}#cnt p{margin:0;display:flex;justify-content:space-between;gap:8px;color:#bcae9c}#cnt b{color:var(--gold);font-variant-numeric:tabular-nums lining-nums}
+#game:not(.live) #zone,#game:not(.live) #sub{display:none}
+/* screens */
+.scr{position:absolute;inset:0;z-index:5;display:flex;overflow:auto;overflow-x:hidden}
+button,select{font:700 20px/1.1 Grenze,Georgia,serif;color:var(--bone);background:#1b1217;border:2px solid #6d2028;min-height:48px;padding:8px 20px;cursor:pointer;border-radius:0}
+button:hover{background:var(--blood);border-color:#ff6a5a;color:#fff}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#title{background:linear-gradient(90deg,#0b070df2 0,#0b070dc4 36%,#0b070d22 68%,#0b070d66)}
+#drac{position:absolute;right:max(-70px,calc(50% - 760px));bottom:0;height:min(80%,80vw);image-rendering:pixelated;filter:drop-shadow(0 0 40px #7a0612aa)}
+.menu{position:relative;margin:auto 0;padding:28px clamp(20px,6vw,90px);width:min(620px,100%)}
+h1{font:900 clamp(64px,11vw,136px)/.8 "Grenze Gotisch",serif;margin:0 0 18px;color:#d5141f;text-shadow:0 4px 0 #4d0409,0 8px 0 #1c0205,0 0 50px #c3121f66}
+h2{font:900 clamp(48px,8vw,84px)/.9 "Grenze Gotisch",serif;margin:0 0 12px;color:#d5141f;text-shadow:0 4px 0 #3a0408}
+.menu p{margin:0 0 20px;max-width:32em;font-size:20px;text-wrap:pretty}
+.diffs{display:grid;gap:10px;max-width:400px}.diffs button{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:24px}.diffs small{font-size:16px;font-weight:500;opacity:.85;text-align:right}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;margin:24px 0 0;font-size:17px}.keys dt{color:var(--gold);font-weight:700}.keys dd{margin:0}
+.dim{background:#0b070dd9}.mid{margin:auto;padding:24px;width:min(460px,100%);text-align:center}.mid .row{display:grid;gap:10px;margin-top:18px}
+.set{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;align-items:center;text-align:left;margin-top:22px}.set input{width:100%;height:32px;accent-color:var(--blood)}.set select{font-size:18px;min-height:44px;padding:6px 10px}
+#win{background:linear-gradient(#6b2a1a88,#0b070de6 70%)}#win h2{color:#ffd68a;text-shadow:0 4px 0 #6a2a10}
+#stats{margin:18px 0}#stats div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eadfc833;font-size:20px}
+#loading{background:var(--night)}#loading i{display:block;height:14px;border:2px solid #6d2028;padding:2px;margin-bottom:12px}#lbar{height:100%;width:0;background:var(--blood);transition:width .2s}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:400px;margin-bottom:14px}.modes button{min-height:44px;padding:6px;border-color:#6d2028}.modes [aria-pressed=true]{background:var(--blood);color:#fff}
+.scr{touch-action:pan-y}#title.endless .diffs{grid-template-columns:repeat(3,auto)}#title.endless .diffs button{justify-content:center;padding-inline:8px;font-size:20px}#title.endless .diffs small{display:none}
+.menu #blurb{min-height:2.8em;margin-bottom:14px}h3{font:700 30px/1 "Grenze Gotisch",serif;color:var(--gold);margin:20px 0 6px}#board{max-width:460px}
+.hs table{width:100%;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums lining-nums;text-align:left}.hs th{color:#bcae9c;font-weight:500;font-size:15px}.hs th,.hs td{padding:2px 8px 2px 0}.hs td:nth-child(3),.hs th:nth-child(3){text-align:right;padding-right:18px}.hs tbody td:nth-child(3){color:var(--gold);font-weight:700}.hs td:nth-child(2){overflow-wrap:anywhere}.hs .me td{background:#c3121f66}.hs p{font-size:17px;margin:4px 0}
+#oscore{font:900 72px/1 "Grenze Gotisch",serif;color:var(--gold);font-variant-numeric:lining-nums}#over .mid{width:min(540px,100%)}#over p{margin:4px 0 14px}
+#nform{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-bottom:16px}#nform input{font:700 20px Grenze,serif;height:48px;padding:0 12px;background:#0b070d;color:var(--bone);border:2px solid var(--gold);user-select:text;-webkit-user-select:text}
+#score{position:absolute;right:70px;top:10px;text-align:right;pointer-events:none;text-shadow:0 2px 0 #000,0 0 6px #000;font-weight:700;line-height:1.15}#score b{display:block;font:900 42px/1 "Grenze Gotisch",serif;color:var(--gold);font-variant-numeric:lining-nums}#score span{display:block}#score em{display:block;font-style:normal;color:#ff5a4a;font-size:22px}
+@media(max-width:820px){#score b{font-size:30px}#score{font-size:15px}.live #bossbar{width:46%}}
+/* touch */
+#touch{display:none}.touch .live #touch{display:block}#touch>*{position:absolute;touch-action:none}
+#stick{left:18px;bottom:18px;width:120px;height:120px;border-radius:50%;background:#eadfc81f;border:2px solid #eadfc855}#nub{position:absolute;inset:34px;border-radius:50%;background:#eadfc888}
+#touch button{padding:0;min-height:0;border-radius:50%;background:#1b1217aa;font-size:16px}#tfire{right:20px;bottom:34px;width:88px;height:88px;background:#c3121faa!important}#tjump{right:118px;bottom:16px;width:60px;height:60px}#tvial{right:114px;bottom:90px;width:60px;height:60px}#tuse{right:20px;bottom:134px;width:56px;height:56px}#tswap{right:86px;bottom:158px;width:56px;height:56px}
+.touch .keys{display:none}
+@media(max-width:820px){#bar{grid-template-columns:1fr 1.15fr 74px 1fr auto;height:74px}#bar .w,#cnt{display:none!important}#face{width:74px;height:74px}.num{font-size:36px}#bar label{font-size:13px}#title{background:linear-gradient(#0b070d66,#0b070de8 60%)}}
+@media(max-width:820px) and (orientation:portrait){#drac{right:50%;transform:translateX(50%);bottom:auto;top:0;height:min(58%,88vw)}.menu{margin:auto 0 0;width:100%;padding-top:70px;background:linear-gradient(#0b070d00,#0b070df5 80px)}.diffs{max-width:none}}
+@media(max-height:620px){h1{font-size:64px;margin-bottom:8px}.menu{padding-block:12px}.menu p{font-size:17px;margin-bottom:10px}.keys{margin-top:12px;font-size:15px}.diffs{gap:6px}.diffs button{min-height:44px;font-size:20px;padding-block:4px}}
+@media(prefers-reduced-motion:reduce){.low .num{animation:none}}
+</style></head><body class="intitle">
+<div id="game"><div id="stage"><canvas id="view" tabindex="-1" aria-label="Game view"></canvas><div id="cross"></div><canvas id="map" hidden></canvas><div id="log" aria-live="polite"></div><div id="zone"></div><div id="sub"></div>
+<div id="score" hidden><b id="spts">0</b><span id="swave"></span><span id="sleft"></span><em id="smul"></em></div><div id="bossbar" hidden><div id="bossname"></div><i><div id="bossfill"></div></i></div><button id="pbtn" aria-label="Pause"></button>
+<div id="touch"><div id="stick"><div id="nub"></div></div><button id="tfire">Fire</button><button id="tjump">Jump</button><button id="tvial">Vial</button><button id="tuse">Use</button><button id="tswap">Swap</button></div></div>
+<div id="bar"><div><span class="num" id="ammo">0</span><label id="wname">Ammo</label></div><div><span><span class="num" id="hp">100</span></span><label>Health</label></div>
+<div class="w"><div id="weps"><span id="w0">1</span><span id="w1">2</span><span id="w2">3</span><span id="w3">4</span></div><label>Weapons</label></div><div class="face"><canvas id="face" width="56" height="56"></canvas></div>
+<div><span class="num" id="arm">0</span><label>Armour</label></div><div id="keys"><i id="ksil"></i><i id="krub"></i></div>
+<div id="cnt"><p>Bullets <b id="cbul"></b></p><p>Shells <b id="cshe"></b></p><p>Stakes <b id="csta"></b></p><p>Holy water <b id="cvial"></b></p></div></div></div>
+<section class="scr" id="title" hidden><img id="drac" alt="Count Dracula, arms wide, cape open"><div class="menu"><h1>Bloodkeep</h1><div class="modes" role="group" aria-label="Game mode"><button data-mode="castle">Castle</button><button data-mode="endless">Endless night</button></div><p id="blurb">One castle. One night. Find two keys, break the seal, and put Dracula in the ground.</p>
+<div class="diffs"><button data-diff="0">Mortal<small>Fewer foes, softer bites</small></button><button data-diff="1">Hunter<small>The way it was meant</small></button><button data-diff="2">Van Helsing<small>You asked for it</small></button></div>
+<div id="board" hidden><h3>High scores</h3><div class="hs"></div></div><dl class="keys" id="controls"><dt>W A S D</dt><dd>Move, Space to jump, Shift to walk</dd><dt>Mouse</dt><dd>Aim, left button to fire</dd><dt>1 to 4, wheel</dt><dd>Change weapon</dd><dt>Right button, G</dt><dd>Throw holy water</dd><dt>E</dt><dd>Push suspicious walls</dd><dt>Tab</dt><dd>Map, Esc to pause</dd></dl></div></section>
+<section class="scr dim" id="pause" hidden><div class="mid"><h2>Paused</h2><div class="row"><button id="resume">Back to the hunt</button><button id="restart">Restart from checkpoint</button><button id="quit">Leave the castle</button></div>
+<div class="set"><label for="sens">Aim speed</label><input id="sens" type="range" min=".3" max="3" step=".05"><label for="vol">Effects</label><input id="vol" type="range" min="0" max="1" step=".05"><label for="mus">Music</label><input id="mus" type="range" min="0" max="1" step=".05"><label for="px">Pixels</label><select id="px"><option value="200">Chunky, like 1993</option><option value="300">Medium</option><option value="440">Fine</option></select></div></div></section>
+<section class="scr dim" id="dead" hidden><div class="mid"><h2>You are drained</h2><p>Another portrait for the long gallery.</p><div class="row"><button id="retry">Rise again</button><button id="toTitle">Leave the castle</button></div></div></section>
+<section class="scr" id="win" hidden><div class="mid"><h2>Dawn</h2><p>The Count is ash, and the castle is only a building again.</p><div id="stats"></div><div class="row"><button id="again">Return to the title</button></div></div></section>
+<section class="scr dim" id="over" hidden><div class="mid"><h2 id="otitle">The night wins</h2><div id="oscore">0</div><p id="oline"></p><form id="nform"><label for="hname">Your name</label><input id="hname" maxlength="12" autocomplete="off" spellcheck="false"><button>Save</button></form><div class="hs"></div><div class="row"><button id="oagain">Fight again</button><button id="otitleb">Return to the title</button></div></div></section>
+<section class="scr" id="loading"><div class="mid"><i><div id="lbar"></div></i><span id="ltxt"></span></div></section>
+<script src="sprites.js"></script><script src="textures.js"></script><script src="world.js"></script><script src="gl.js"></script><script src="audio.js"></script><script src="game.js"></script><script src="endless.js"></script><script>boot();</script>
+</body></html>

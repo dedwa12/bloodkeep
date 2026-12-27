@@ -1,0 +1,18 @@
+{
+  "name": "bloodkeep",
+  "productName": "Bloodkeep",
+  "version": "1.0.0",
+  "description": "Bloodkeep, a vampire first person shooter",
+  "author": "Bloodkeep",
+  "main": "main.js",
+  "scripts": { "dist": "python3 prepare.py && electron-builder --win portable --x64" },
+  "devDependencies": { "electron": "45.8.2", "electron-builder": "26.18.0", "@fontsource/grenze": "*", "@fontsource/grenze-gotisch": "*" },
+  "build": {
+    "appId": "game.bloodkeep",
+    "electronLanguages": ["en-US"],
+    "files": ["main.js", "app/**", "!node_modules"],
+    "win": { "icon": "icon.ico", "signAndEditExecutable": true },
+    "portable": { "artifactName": "Bloodkeep.exe" },
+    "artifactName": "Bloodkeep-windows.${ext}"
+  }
+}
