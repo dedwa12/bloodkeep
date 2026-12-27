@@ -1,0 +1,13 @@
+{
+  "name": "bloodkeep-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:hollow": "node bot.mjs 1 1 hollow",
+    "test:flow": "node flow.mjs",
+    "test:castle": "node bot.mjs 1 1",
+    "test:endless": "node ebot.mjs 1",
+    "test:input": "node live.mjs"
+  },
+  "dependencies": { "playwright": "1.63.0" }
+}

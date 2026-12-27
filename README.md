@@ -2,7 +2,7 @@
 
 A small first person shooter in the style of the early nineties. It starts in an Appalachian hollow full of cryptids, takes the train to a depot between the levels, and leads to a castle with Dracula waiting at the end of it. There is also an endless mode with a high score table.
 
-**[Play it in your browser](https://dedwa12.github.io/bloodkeep/)**
+**[Play it in your browser](https://dedwa12.github.io/bloodkeep/)** or **[play the 3D version](https://dedwa12.github.io/bloodkeep/3d/)**, a remake with real 3D models whose source is in [`3d/`](3d/).
 
 [![The title screen, with Count Dracula holding his cape open](docs/title.jpg)](https://dedwa12.github.io/bloodkeep/)
 

@@ -1,0 +1,6 @@
+// Close looks at creatures in the game: node scene.mjs level x,z,yaw out type:frame:dist[:side][:wep] ...
+import {open} from './shot.mjs';const [,,lv,at,out,...v]=process.argv;const {b,p}=await open({vp:{width:960,height:540}});const [x,z,yaw]=at.split(',').map(Number);
+if(lv==='title'){await p.waitForTimeout(300);await p.evaluate(()=>{G.time+=.1;render();render();});await p.screenshot({path:`/tmp/${out}0.jpg`,type:'jpeg',quality:88});await b.close();process.exit();}
+await p.evaluate(l=>{useLevel(l);start(1);G.god=1;show(null);AU.playing=false;render();},lv);await p.waitForTimeout(300);let i=0;
+for(const s of v){const [t,f,d,sd='0',w='1',ya='0']=s.split(':');await p.evaluate(([x,z,yaw,t,f,d,sd,w,ya])=>{P.x=x;P.z=z;P.y=W.fl[cellAt(x,z)];P.yaw=yaw;P.weps=[1,1,1,1];P.wep=w;E=[];PT=[];B=null;$('zone').className='';G.tint=[0,0,0,0];
+  const m=mkFoe(t,x+Math.sin(yaw)*d-Math.cos(yaw)*sd,z+Math.cos(yaw)*d+Math.sin(yaw)*sd,{st:'x',yaw:yaw+Math.PI+ya});if(f[0]==='w'){m.ph=(+f.slice(1))/8;}else m.frame=f;m.y=W.fl[cellAt(m.x,m.z)]+(m.d.fly?1:t==='moth'?.4:0);m.act='x';E.push(m);for(let i=0;i<25;i++){G.time+=.04;render();}},[x,z,yaw,t,f,+d,+sd,+w,+ya]);await p.screenshot({path:`/tmp/${out}${i++}.jpg`,type:'jpeg',quality:88});}await b.close();
