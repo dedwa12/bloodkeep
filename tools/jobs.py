@@ -17,4 +17,5 @@ ent('drac','dracula',150,136,1.08,1.2,4,[('a0',[0,.5,0,0],Z),('a1',[0,1,0,0],Z),
 ent('beast','beast',236,196,1.52,1.8,4,[('a0',[0,.5,0,0],Z),('a1',[0,1,0,0],Z),('r',[0,0,0,0],[1,1,0,0]),('p',[0,0,1,0],Z),('d0',[0,0,.7,.4],Z),('d1',[0,0,.3,1],Z)],B=lambda i:[math.sin(i*math.pi/2),0,0,0])
 J['title']=dict(src='dracula',frames=[dict(n='title',w=560,h=400,A=[0,0,0,0],B=[1,0,0,0],ang=.18,pitch=-.05,cam=[0,1.2,.98])])
 exec(open('jobs2.py').read())
+exec(open('jobs3.py').read())
 json.dump(J,open('jobs.json','w'))

@@ -49,11 +49,23 @@ const SCORE={bass:[38,0,38,0,41,0,40,0,38,0,38,45,0,44,41,40],prog:[[50,57,62,65
 function kick(o,t){osc(o,t,.16,'sine',150,38,1.1,.002);}function snare(o,t){nz(o,t,.15,'highpass',1300,900,.7,.5);osc(o,t,.09,'triangle',220,130,.4);}function hat(o,t,g){nz(o,t,.035,'highpass',7500,7000,.7,g);}
 function gtr(t,n,d,g){for(const k of[0,7,12])osc(AU.dist,t,d,'sawtooth',MF(n+k),MF(n+k),g,.003);}
 function musicTick(ahead=.18){if(!AU.on||!AU.playing)return;const c=AU.ctx,o=AU.music;if(AU.next<c.currentTime-.5)AU.next=c.currentTime+.05;
-  while(AU.next<c.currentTime+ahead){const s=AU.step++,t=AU.next,B=AU.boss,bpm=B?(B>1?172:156):AU.mood>.4?132:96,q=60/bpm/4;AU.next+=q;const i=s%16,bar=Math.floor(s/16)%4,root=SCORE.root[bar],hot=AU.mood>.4;
-    if(!B){if(i%2===0){const n=SCORE.bass[i];if(n)osc(o,t,q*1.7,'triangle',MF(n-12+(root-38)*(hot?1:0)),MF(n-12+(root-38)*(hot?1:0)),.5,.01);}
+  while(AU.next<c.currentTime+ahead){const s=AU.step++,t=AU.next,B=AU.boss,bpm=B?(B>1?172:156):AU.theme==='depot'?72:AU.mood>.4?132:96,q=60/bpm/4;AU.next+=q;const i=s%16,bar=Math.floor(s/16)%4,root=SCORE.root[bar],hot=AU.mood>.4;
+    if(!B&&AU.theme==='hollow')hills(o,t,s,q,hot);else if(!B&&AU.theme==='depot')waiting(o,t,s,q);
+    else if(!B){if(i%2===0){const n=SCORE.bass[i];if(n)osc(o,t,q*1.7,'triangle',MF(n-12+(root-38)*(hot?1:0)),MF(n-12+(root-38)*(hot?1:0)),.5,.01);}
       if(i===0&&(bar%2===0||hot))for(const n of SCORE.prog[bar])osc(o,t,q*(hot?15:30),'organ',MF(n),MF(n),hot?.05:.06,.35);
       if(!hot){if(i===0||i===3)osc(o,t,.22,'sine',62,36,.7,.004);if(s%64===40)osc(o,t,2.6,'sine',MF(86),MF(85),.05,.3,5);if(s%128===96)[74,77,81,80].forEach((n,k)=>osc(o,t+k*q*3,1.4,'triangle',MF(n),MF(n),.06,.02));}
       else{if(i%8===0||i===6||i===11)kick(o,t);if(i%8===4)snare(o,t);if(i%2===0)hat(o,t,.12);if(SCORE.riff[i])gtr(t,root+(SCORE.riff[i]>1?SCORE.riff[i]:0),SCORE.riff[i]>1?q*1.6:q*.7,.10);}}
     else{if(i%4!==1)gtr(t,root+(i>11&&bar%2?[0,3,5,6][i-12]:0),i%4===0?q*1.1:q*.6,.11);if(i%2===0)kick(o,t);if(i%8===4)snare(o,t);if(B>1&&i%2)kick(o,t);hat(o,t,i%4===2?.18:.09);osc(o,t,q*.9,'triangle',MF(root-12),MF(root-12),.4,.004);
       const ph=Math.floor(s/64)%3;if(ph>0){const n=SCORE.mel[(s%64)>>(ph===1?1:0)&31];if(ph===2||i%2===0){osc(o,t,q*(ph===1?1.9:1),'organ',MF(n),MF(n),.085,.006);osc(o,t,q*(ph===1?1.9:1),'organ',MF(n-12),MF(n-12),.05,.006);}}if(i===0)for(const n of SCORE.prog[bar])osc(o,t,q*15,'organ',MF(n+12),MF(n+12),.035,.05);}
   }}
+// Dead Holler: a clawhammer banjo in a sour G, a drone behind it, crickets when nothing is hunting you.
+const pluck=(o,t,n,g,d=.5)=>{osc(o,t,d,'triangle',MF(n)*1.006,MF(n),g,.002);osc(o,t,d*.35,'sawtooth',MF(n),MF(n),g*.28,.001);osc(o,t,.03,'square',MF(n+24),MF(n+12),g*.25,.001);};
+const ROLL=[[55,0,67,62,58,0,67,62],[55,58,67,62,60,0,67,58],[53,0,67,60,57,0,65,60],[50,0,67,57,53,62,61,62]];
+function hills(o,t,s,q,hot){const i=s%16,bar=Math.floor(s/16)%8,R4=ROLL[bar>>1],n=R4[i>>1],root=[43,43,41,38][bar>>1];
+  if(i%2===0&&n&&(hot||bar%4!==3||i<8))pluck(o,t,n,hot?.26:.20);if(hot&&i%4===3)pluck(o,t,67,.13,.25);
+  if(i===0&&bar%2===0)for(const k of[0,7])osc(o,t,q*31,'sawtooth',MF(root+k),MF(root+k)*1.002,.022,1.2,.7);
+  if(!hot){if(i===0)osc(o,t,q*7,'triangle',MF(root-12),MF(root-12),.32,.02);if(i%4===2)for(let c=0;c<3;c++)osc(o,t+c*.045,.03,'sine',4300,4250,.022,.004);if(s%256===200)osc(o,t,2.2,'sine',MF(79),MF(74),.05,.4,5);}
+  else{if(i%8===0||i===6||i===11)kick(o,t);if(i%8===4)snare(o,t);if(i%2===0)hat(o,t,.11);if(i%4===0||i===6||i===14)gtr(t,root-12+(i===14?3:0),q*.8,.10);osc(o,t,q*.9,'triangle',MF(root-12),MF(root-12),i%2?0.0001:.4,.004);}}
+// The depot: a harmonium in no hurry, and the station clock.
+const WAIT=[[50,57,65,69],[48,55,64,67],[46,53,62,65],[45,52,61,64]],AIR=[69,0,72,0,74,72,69,0,67,0,69,65,0,64,62,0];
+function waiting(o,t,s,q){const i=s%16,bar=Math.floor(s/16)%8;if(i%4===0)osc(o,t,.03,'square',i%8?1900:2300,1500,.02,.001);if(i===0)for(const n of WAIT[bar%4])osc(o,t,q*15,'organ',MF(n),MF(n),.045,.4);if(i%8===0)osc(o,t,q*6,'triangle',MF(WAIT[bar%4][0]-12),MF(WAIT[bar%4][0]-12),.3,.03);if(bar>3&&i%2===0){const n=AIR[(bar%2)*8+(i>>1)];if(n)osc(o,t,q*3,'sine',MF(n+12),MF(n+12),.09,.03,5);}}

@@ -16,7 +16,7 @@ for m,v in J.items():
         fr.append((f,rgb[y0:y1,x0:x1],al[y0:y1,x0:x1],x0,y0,x1,y1))
     px=np.concatenate([r[a>0] for _,r,a,*_ in fr]);
     if len(px)>120000: px=px[::len(px)//120000+1]
-    q=Image.fromarray(px[None].astype(np.uint8)).quantize(96 if m!='items' else 128,method=0)
+    q=Image.fromarray(px[None].astype(np.uint8)).quantize({"items":128,"hollow":200}.get(m,96),method=0)
     for f,r,a,x0,y0,x1,y1 in fr:
         qi=np.array(Image.fromarray(r.astype(np.uint8)).quantize(palette=q,dither=0).convert('RGB'))
         out=np.dstack([qi,a.astype(np.uint8)]);out[a==0]=0

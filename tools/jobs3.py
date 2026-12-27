@@ -1,0 +1,20 @@
+# The Appalachian cryptids, and the depot's one member of staff.
+ent('tailypo','tailypo',120,100,.58,.72,4,[('a0',[0,.5,0,0],Z),('a1',[0,1,0,0],Z),('p',[0,0,1,0],Z),('d0',[0,0,.7,.4],Z),('d1',[0,0,.2,1],Z)],pitch=.16)
+ent('wampus','wampus',216,136,.86,1.05,4,[('a0',[0,.5,0,0],Z),('a1',[0,1,0,0],Z),('p',[0,0,1,0],Z),('d0',[0,0,.6,.3],Z),('d1',[0,0,.3,.65],Z),('d2',[0,0,0,1],Z)],pitch=.12)
+ent('flatwoods','flatwoods',130,168,1.38,1.5,4,[('a0',[0,.5,0,0],Z),('a1',[0,1,0,0],Z),('p',[0,0,1,0],Z),('d0',[0,0,.6,.3],Z),('d1',[0,0,.4,.6],Z),('d2',[0,0,.2,1],Z)],pitch=.08,nw=2)
+ent('grafton','grafton',196,180,1.42,1.62,4,std)
+ent('moth','mothman',310,208,1.34,1.70,4,[('a0',[0,.5,0,0],[.6,0,0,0]),('a1',[0,1,0,0],[.6,0,0,0]),('o',[0,0,0,0],[1,0,0,0]),('r',[.1,0,0,0],[1,1,0,0]),('v',[.5,0,0,0],[.8,0,1,0]),('p',[0,0,1,0],[.4,0,0,0]),('d0',[0,0,.6,.4],[.5,0,0,0]),('d1',[0,0,.1,1],[.8,0,0,0])],B=lambda i:[.35,0,0,0])
+
+it=[]
+def Q(n,i,w,h,cy,hh,A=[0,0,0,0],ang=0,pitch=.06): it.append(dict(n='it_'+n,item=i,w=w,h=h,A=A,ang=ang,pitch=pitch,cam=[0,cy,hh]))
+for k in range(3): Q(f'pine{k}',0,150,290,3.45,3.6,A=[k,0,0,0],ang=k*2.,pitch=0)
+for k in range(2): Q(f'oak{k}',1,210,270,3.05,3.2,A=[k,0,0,0],ang=k*2.3,pitch=0)
+for k in range(3): Q(f'corn{k}',2,64,128,1.2,1.3,A=[k,0,0,0],ang=k*1.3)
+for k in range(2): Q(f'fern{k}',3,84,56,.32,.45,A=[k,0,0,0],ang=k*1.7,pitch=.2)
+Q('scare',4,130,150,1.12,1.25)
+for k in range(3): Q(f'lant{k}',5,48,120,1.1,1.2,A=[k/3,0,0,0])
+Q('tnt',6,48,52,.24,.3,ang=.3,pitch=.2);Q('mkey',7,32,52,.28,.33,ang=.1,pitch=.1)
+for k in range(3): Q(f'chief{k}',8,92,164,1.1,1.2,A=[k/3,0,0,0])
+for k in range(8): Q(f'truck{k}',9,250,96,.88,1.02,ang=k*math.pi/4,pitch=.12)
+Q('still',10,120,110,.75,.85,ang=.4,pitch=.12);Q('stump',11,60,40,.22,.32,pitch=.25)
+J['hollow']=dict(src='hollow',frames=it)

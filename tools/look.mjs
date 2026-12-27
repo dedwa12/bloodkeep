@@ -1,0 +1,7 @@
+// Screenshots from chosen spots: node look.mjs level out x,z,yaw[,pitch[,y]] ...
+import {open} from './shot.mjs';
+const [,,lv,out,...v]=process.argv;const {b,p}=await open({vp:{width:960,height:540}});
+const T=await p.evaluate(l=>{const a=performance.now();useLevel(l);const c=performance.now();start(1);G.god=1;show(null);AU.playing=false;return [c-a,W.gl?1:0,W.props.length,W.lights.length,GLR.mesh.n,E.length]},lv);console.log(lv,T);
+await p.waitForTimeout(200);let i=0;for(const s of v){const [x,z,yaw,pitch=0,y]=s.split(',').map(Number);await p.evaluate(([x,z,yaw,pitch,y])=>{P.x=x;P.z=z;P.y=isNaN(y)||y==null?W.fl[cellAt(x,z)]:y;P.yaw=yaw;P.pitch=pitch;G.time+=.4;$('zone').className='';$('bar').style.display='none';G.tint=[0,0,0,0];render();render();},[x,z,yaw,pitch,y]);await p.screenshot({path:`/tmp/${out}${i++}.jpg`,type:'jpeg',quality:80});}
+if(process.env.BOSS){await p.evaluate(()=>{P.x=47;P.z=31;P.y=1.5;P.yaw=3.14;P.pitch=.1;G.god=1;});let j=0;for(const [a,tm] of [['intro',1.2],['hover',.1],['stare',1.3],['dive',.6],['dive',1],['gust',.4],['down',.3],['die',1.4]]){await p.evaluate(([a,tm])=>{for(let i=0;i<4;i++)step(1/60);if(a==='die')G.boss&&mothDown(B);act(B,a);B.did=B.act==='intro'?0:1;B.dur=9;B.x=47;B.z=22;if(a!=='intro')B.y=1.5+(a==='down'||a==='die'?0:a==='dive'&&tm<.8?3.4:1.2);B.tm=tm;B.lx=0;B.lz=.01;P.yaw=Math.atan2(B.x-P.x,B.z-P.z);step(1/60);render();},[a,tm]);await p.screenshot({path:`/tmp/m${j++}.jpg`,type:'jpeg',quality:80});}}
+await b.close();
