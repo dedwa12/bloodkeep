@@ -2,13 +2,15 @@
 
 A small first person shooter in the style of the early nineties, with vampires. One castle level with Dracula waiting at the end of it, and an endless mode with a high score table.
 
-![The title screen, with Count Dracula holding his cape open](docs/title.jpg)
+**[Play it in your browser](https://dedwa12.github.io/bloodkeep/)**
+
+[![The title screen, with Count Dracula holding his cape open](docs/title.jpg)](https://dedwa12.github.io/bloodkeep/)
 
 ![Endless mode: ghouls crossing the great hall towards the player](docs/endless.jpg)
 
 ## Play
 
-**In a browser:** download the repo and open `game/index.html`. There is nothing to install or build. It needs a browser with WebGL2.
+**In a browser:** go to [dedwa12.github.io/bloodkeep](https://dedwa12.github.io/bloodkeep/). To play offline, download the repo and open `game/index.html`. There is nothing to install or build. It needs a browser with WebGL2.
 
 **On Windows:** use the download on the Releases page if there is one, or build the app from `windows/` as described below. The app isn't signed, so Windows may warn you the first time. Choose "More info", then "Run anyway".
 
